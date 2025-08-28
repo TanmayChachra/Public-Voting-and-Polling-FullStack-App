@@ -15,7 +15,8 @@ class QuestionAdmin(admin.ModelAdmin):
     ]
     inlines = [ChoiceInline]
     list_display = ["question_text", "pub_date", "was_published_recently"]
-    list_filter = ["pub_date"]
+    list_filter = ["pub_date"] # add filter capabilities based on datetime
+    search_fields = ["question_text"] # add search capabilities
 
 
 admin.site.register(Question, QuestionAdmin)
